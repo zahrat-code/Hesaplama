@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kredi_Hesaplama.Pages.AnaSayfa"
+             Title="Ana Sayfa">
+
+    <VerticalStackLayout Padding="24"
+                         Spacing="16"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center">
+
+        <!-- Profil Resmi -->
+        <Border Stroke="{StaticResource Primary}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
+                Padding="4"
+                BackgroundColor="White"
+                HorizontalOptions="Center">
+            <Image x:Name="ImgProfil"
+                   Source="profile_photo.jpeg"
+                   Aspect="AspectFill"
+                   HeightRequest="180"
+                   WidthRequest="180" />
+        </Border>
+
+        <!-- Adı ve Soyadı  -->
+        <Label x:Name="LblAdSoyad"
+               Text="Ali Al-zahrat"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center" />
+
+        <!-- Bölüm Bilgisi -->
+        <Label Text="Bartın Üniversitesi&#10;Bilgisayar Mühendisliği"
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <!-- Ödev 2 -->
+        <Label Text="ÖDEV-2"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="{StaticResource Primary}"
+               HorizontalTextAlignment="Center"
+               Margin="0,6,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

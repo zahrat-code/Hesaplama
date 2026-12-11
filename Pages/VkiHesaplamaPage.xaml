@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kredi_Hesaplama.Pages.VkiHesaplamaPage"
+             Title="Vücut Kitle İndeksi">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="18"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Center">
+
+            <!-- Başlık / Formül -->
+            <VerticalStackLayout Spacing="4" Margin="0,8,0,8">
+                <Label Text="Formül"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="VKİ = Kilo (kg) / (Boy (m) × Boy (m))"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+            <!-- Kilo (kg) Girişi ve Slider -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="120,95,*" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Kilonuz (kg):"
+                           FontSize="15"
+                           VerticalOptions="Center" />
+
+                    <Border Grid.Column="1"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 6"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                            Padding="6,0"
+                            VerticalOptions="Center">
+                        <Entry x:Name="EntryKilo"
+                               Text="70.0"
+                               FontSize="16"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center"
+                               TextChanged="OnKiloEntryChanged" />
+                    </Border>
+
+                    <Slider Grid.Column="2"
+                            x:Name="SliderKilo"
+                            Minimum="20"
+                            Maximum="250"
+                            Value="70"
+                            VerticalOptions="Center"
+                            ValueChanged="OnKiloSliderChanged" />
+                </Grid>
+
+                <Label x:Name="LblKilo"
+                       Text="Seçilen Kilo: 70.0 kg"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+
+            <!-- Boy (cm) Girişi ve Slider -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="120,95,*" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Boyunuz (cm):"
+                           FontSize="15"
+                           VerticalOptions="Center" />
+
+                    <Border Grid.Column="1"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 6"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                            Padding="6,0"
+                            VerticalOptions="Center">
+                        <Entry x:Name="EntryBoy"
+                               Text="170.0"
+                               FontSize="16"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center"
+                               TextChanged="OnBoyEntryChanged" />
+                    </Border>
+
+                    <Slider Grid.Column="2"
+                            x:Name="SliderBoy"
+                            Minimum="50"
+                            Maximum="250"
+                            Value="170"
+                            VerticalOptions="Center"
+                            ValueChanged="OnBoySliderChanged" />
+                </Grid>
+
+                <Label x:Name="LblBoy"
+                       Text="Seçilen Boy: 170.0 cm"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+
+            <!-- Doğrulama Hata Mesajı -->
+            <Label x:Name="LblHata"
+                   IsVisible="False"
+                   TextColor="#DC2626"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Anlık VKİ Sonucu -->
+            <Grid ColumnDefinitions="Auto,Auto,*"
+                  ColumnSpacing="10"
+                  HorizontalOptions="Center"
+                  Margin="0,10,0,0">
+                <Label Grid.Column="0"
+                       Text="VKİ:"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Start" />
+                <Label Grid.Column="1"
+                       x:Name="LblVkiDeger"
+                       Text="24.22"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Start" />
+                <Label Grid.Column="2"
+                       x:Name="LblVkiDurum"
+                       Text="Normal Kilolu"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       LineBreakMode="WordWrap"
+                       VerticalOptions="Start" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

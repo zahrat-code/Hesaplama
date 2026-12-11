@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Kredi_Hesaplama.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:pages="clr-namespace:Kredi_Hesaplama.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Hesaplama">
+
+    <!-- Yan Menü Üst Başlık -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{StaticResource Primary}" Padding="20,28,20,20">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="BSM352 • ÖDEV 2"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold" />
+                <Label Text="Görsel Programlama"
+                       TextColor="#CCFBF1"
+                       FontSize="13" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Sayfa 1: Ana Sayfa (Açılış Sayfası) -->
+    <ShellContent
+        Title="Ana Sayfa"
+        Icon="{StaticResource IconHome}"
+        ContentTemplate="{DataTemplate pages:AnaSayfa}"
+        Route="anasayfa" />
+
+    <!-- Sayfa 2: Kredi Hesaplama -->
+    <ShellContent
+        Title="Kredi Hesaplama"
+        Icon="{StaticResource IconCalculator}"
+        ContentTemplate="{DataTemplate pages:KrediHesaplamaPage}"
+        Route="kredi" />
+
+    <!-- Sayfa 3: Vücut Kitle İndeksi (VKİ) -->
+    <ShellContent
+        Title="Vücut Kitle İndeksi"
+        Icon="{StaticResource IconVki}"
+        ContentTemplate="{DataTemplate pages:VkiHesaplamaPage}"
+        Route="vki" />
+
+    <!-- Sayfa 4: Renk Seçici -->
+    <ShellContent
+        Title="Renk Seçici"
+        Icon="{StaticResource IconColor}"
+        ContentTemplate="{DataTemplate pages:RenkSeciciPage}"
+        Route="renk" />
+
+    <!-- Yan Menü Alt Tema Değiştirici -->
+    <Shell.FlyoutFooter>
+        <Grid Padding="15">
+            <sf:SfSegmentedControl x:Name="ThemeSegmentedControl"
+                VerticalOptions="Center" HorizontalOptions="Center"
+                SelectionChanged="SfSegmentedControl_SelectionChanged"
+                SegmentWidth="40" SegmentHeight="40">
+                <sf:SfSegmentedControl.ItemsSource>
+                    <x:Array Type="{x:Type sf:SfSegmentItem}">
+                        <sf:SfSegmentItem ImageSource="{StaticResource IconLight}"/>
+                        <sf:SfSegmentItem ImageSource="{StaticResource IconDark}"/>
+                    </x:Array>
+                </sf:SfSegmentedControl.ItemsSource>
+            </sf:SfSegmentedControl>
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kredi_Hesaplama.Pages.RenkSeciciPage"
+             Title="Renk Seçici"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="12"
+          RowSpacing="12"
+          HorizontalOptions="Fill"
+          VerticalOptions="Fill">
+
+        <!--  Kontrol  -->
+        <Border Grid.Row="0"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="20"
+                HorizontalOptions="Fill">
+
+            <VerticalStackLayout Spacing="14" HorizontalOptions="Fill">
+
+                <Label Text="Renk Seçici"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,4" />
+
+                <!-- Kırmızı -->
+                <VerticalStackLayout Spacing="2">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="Kırmızı Ton:"
+                               TextColor="#DC2626"
+                               FontSize="16"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               x:Name="LblKirmizi"
+                               Text="73"
+                               TextColor="#DC2626"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Slider x:Name="SliderKirmizi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="73"
+                            MinimumTrackColor="#DC2626"
+                            ThumbColor="#DC2626"
+                            ValueChanged="OnRenkSliderChanged" />
+                </VerticalStackLayout>
+
+                <!-- Yeşil -->
+                <VerticalStackLayout Spacing="2">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="Yeşil Ton:"
+                               TextColor="#16A34A"
+                               FontSize="16"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               x:Name="LblYesil"
+                               Text="47"
+                               TextColor="#16A34A"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Slider x:Name="SliderYesil"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="47"
+                            MinimumTrackColor="#16A34A"
+                            ThumbColor="#16A34A"
+                            ValueChanged="OnRenkSliderChanged" />
+                </VerticalStackLayout>
+
+                <!-- Mavi -->
+                <VerticalStackLayout Spacing="2">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="Mavi Ton:"
+                               TextColor="#2563EB"
+                               FontSize="16"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               x:Name="LblMavi"
+                               Text="153"
+                               TextColor="#2563EB"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Slider x:Name="SliderMavi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="153"
+                            MinimumTrackColor="#2563EB"
+                            ThumbColor="#2563EB"
+                            ValueChanged="OnRenkSliderChanged" />
+                </VerticalStackLayout>
+
+                <!-- Oluşturulan #RRGGBB Renk Kodu ve Kopyala Butonu -->
+                <Border Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 8"
+                        BackgroundColor="Transparent"
+                        Padding="14,10"
+                        HorizontalOptions="Fill">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label x:Name="LblRenkKodu"
+                               Grid.Column="0"
+                               Text="#492F99"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center" />
+
+                        <Button x:Name="BtnKopyala"
+                                Grid.Column="1"
+                                Text="Kopyala"
+                                ImageSource="{StaticResource IconCopy}"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                BorderColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                BorderWidth="1"
+                                CornerRadius="8"
+                                Padding="12,8"
+                                Clicked="OnKopyalaClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- Rastgele Renk Butonu -->
+                <Button x:Name="BtnRastgeleRenk"
+                        Text="Rastgele Renk"
+                        FontSize="16"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="46"
+                        HorizontalOptions="Fill"
+                        Clicked="OnRastgeleRenkClicked" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!--  Renk  Alanı  -->
+        <Border x:Name="BorderRenkAlani"
+                Grid.Row="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="0"
+                BackgroundColor="#492F99"
+                MinimumHeightRequest="180"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+            <Grid x:Name="GridRenkAlani"
+                  BackgroundColor="#492F99"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="Fill" />
+        </Border>
+
+    </Grid>
+</ContentPage>

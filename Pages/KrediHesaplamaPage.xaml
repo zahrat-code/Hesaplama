@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kredi_Hesaplama.Pages.KrediHesaplamaPage"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="16"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Center">
+
+            <!-- Kredi Türü Seçimi -->
+            <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
+                <Label Grid.Column="0"
+                       Text="Kredi Türü"
+                       VerticalOptions="Center"
+                       FontSize="16" />
+                <Border Grid.Column="1"
+                        Stroke="{StaticResource Primary}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 8"
+                        BackgroundColor="{AppThemeBinding Light=#F1F5F9, Dark=#1E293B}"
+                        Padding="8,2"
+                        MinimumHeightRequest="46">
+                    <Grid>
+                        <Label x:Name="LblPickerPlaceholder"
+                               Text="Kredi Türü Seçiniz ▼"
+                               TextColor="{StaticResource Primary}"
+                               FontSize="15"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               InputTransparent="True" />
+                        <Picker x:Name="PickerKrediTuru"
+                                FontSize="15"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                HorizontalTextAlignment="Center"
+                                SelectedIndexChanged="OnKrediTuruChanged">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>İhtiyaç Kredisi</x:String>
+                                    <x:String>Konut Kredisi</x:String>
+                                    <x:String>Taşıt Kredisi</x:String>
+                                    <x:String>Ticari Kredisi</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Kredi Tutarı -->
+            <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
+                <Label Grid.Column="0"
+                       Text="Kredi Tutarı (TL)"
+                       VerticalOptions="Center"
+                       FontSize="16" />
+                <Entry Grid.Column="1"
+                       x:Name="EntryTutar"
+                       Placeholder="Örn: 10000"
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+
+            <!-- Faiz Oranı -->
+            <Grid ColumnDefinitions="140,*" ColumnSpacing="12">
+                <Label Grid.Column="0"
+                       Text="Faiz Oranı (%)"
+                       VerticalOptions="Center"
+                       FontSize="16" />
+                <Entry Grid.Column="1"
+                       x:Name="EntryFaizOrani"
+                       Placeholder="Örn: 1.39"
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+
+            <!-- Vade  -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                <Label Grid.Column="0"
+                       Text="Vade (Ay)"
+                       VerticalOptions="Center"
+                       FontSize="16" />
+                <Label Grid.Column="1"
+                       x:Name="LblVade"
+                       Text="12 Ay"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Slider x:Name="SliderVade"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"
+                    ValueChanged="OnVadeValueChanged" />
+
+            <!-- Hesapla Butonu -->
+            <Button x:Name="BtnHesapla"
+                    Text="Hesapla"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    Margin="0,4,0,4"
+                    Clicked="OnHesaplaClicked" />
+
+            <!-- Hesaplama Sonuçları -->
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" Padding="4,8">
+                <Label Grid.Row="0" Grid.Column="0" Text="Aylık Taksit:" FontSize="16" />
+                <Label Grid.Row="0" Grid.Column="1" x:Name="LblAylikTaksit" Text="0,00 ₺" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Toplam Ödeme:" FontSize="16" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="LblToplamOdeme" Text="0,00 ₺" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="End" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Toplam Faiz:" FontSize="16" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="LblToplamFaiz" Text="0,00 ₺" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="End" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
